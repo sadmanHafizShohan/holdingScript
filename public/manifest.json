@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Bistarito Helper",
+  "version": "1.0",
+  "description": "স্বয়ংক্রিয়ভাবে ফর্ম পূরণ, ডেটা সংশোধন এবং মন্তব্য যোগ করে।",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
